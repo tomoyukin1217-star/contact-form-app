@@ -10,6 +10,13 @@ Route::post('/contacts/edit', [ContactController::class, 'edit']);
 Route::post('/contacts', [ContactController::class, 'store']);
 Route::get('/thanks', [ContactController::class, 'thanks']);
 
-Route::get('/admin', [AdminController::class, 'index'])
-    ->middleware('auth')
-    ->name('admin');
+Route::middleware('auth')->group(function () {
+    Route::get('/admin', [AdminController::class, 'index'])
+        ->name('admin');
+
+    Route::get('/admin/contacts/{contact}', [AdminController::class, 'show'])
+        ->name('admin.contacts.show');
+
+    Route::delete('/admin/contacts/{contact}', [AdminController::class, 'destroy'])
+        ->name('admin.contacts.destroy');
+});

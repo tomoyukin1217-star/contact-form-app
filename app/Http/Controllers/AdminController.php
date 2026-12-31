@@ -71,4 +71,19 @@ class AdminController extends Controller
             'tags'
         ));
     }
+    // お問い合わせ詳細表示
+    public function show(Contact $contact)
+    {
+        $contact->load(['category', 'tags']);
+
+        return view('admin.show', compact('contact'));
+    }
+
+    // お問い合わせ削除
+    public function destroy(Contact $contact)
+    {
+        $contact->delete();
+
+        return redirect()->route('admin');
+    }
 }
