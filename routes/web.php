@@ -6,9 +6,13 @@ use App\Http\Controllers\AdminController;
 use App\Http\Controllers\TagController;
 
 Route::get('/', [ContactController::class, 'index']);
+
 Route::post('/contacts/confirm', [ContactController::class, 'confirm']);
+
 Route::post('/contacts/edit', [ContactController::class, 'edit']);
+
 Route::post('/contacts', [ContactController::class, 'store']);
+
 Route::get('/thanks', [ContactController::class, 'thanks']);
 
 Route::middleware('auth')->group(function () {
@@ -16,6 +20,10 @@ Route::middleware('auth')->group(function () {
     // 管理画面
     Route::get('/admin', [AdminController::class, 'index'])
         ->name('admin');
+
+    // CSVエクスポート
+    Route::get('/contacts/export', [ContactController::class, 'export'])
+        ->name('contacts.export');
 
     // お問い合わせ詳細・削除
     Route::get('/admin/contacts/{contact}', [AdminController::class, 'show'])
